@@ -15,6 +15,9 @@ private:
 	//vector for Particles
 	vector<Particle> m_particles;
 
+	Vector2i m_mouseLocation;
+	bool held = false;
+
 	// Private functions for internal use only
 	void input();
 	void update(float dtAsSeconds);
@@ -26,5 +29,7 @@ public:
 
 	// Run will call all the private functions
 	void run();
+
+	void setMouseLocation(Vector2i mouseCoords);
 
 };

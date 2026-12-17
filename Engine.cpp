@@ -35,13 +35,17 @@ void Engine::input()
 		if (event.type == Event::Closed) m_Window.close();
 		if (event.type == Event::KeyPressed &&event.key.code == Keyboard::Escape) m_Window.close();
 		if (event.type == Event::MouseButtonPressed && event.mouseButton.button == Mouse::Left)
-		{
-			for (int i = 0; i < 5; i++)
-			{
-				int numPoints = rand() % 26 + 25;
-				m_particles.push_back(Particle(m_Window, numPoints, Vector2i(event.mouseButton.x, event.mouseButton.y)));
-			}
-		}
+			held = true;
+		if (event.type == Event::MouseButtonReleased && event.mouseButton.button == Mouse::Left)
+			held = false;
+		if (event.type == Event::MouseMoved)
+			setMouseLocation(Vector2i(event.mouseMove.x, event.mouseMove.y));
+	}
+
+	if (held)
+	{
+		int numPoints = rand() % 26 + 25;
+		m_particles.push_back(Particle(m_Window, numPoints, m_mouseLocation));
 	}
 }
 
@@ -68,4 +72,9 @@ void Engine::draw()
 		m_Window.draw(particle);
 	}
 	m_Window.display();
+}
+
+void Engine::setMouseLocation(Vector2i mouseCoords)
+{
+	m_mouseLocation = mouseCoords;
 }

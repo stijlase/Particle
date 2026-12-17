@@ -44,112 +44,25 @@ namespace Matrices
             int cols;
     };
 
-    inline Matrix::Matrix(int _rows, int _cols) : rows(_rows), cols(_cols)
-    {
-        a.resize(rows);
-        for (int i = 0; i < rows; ++i)
-        {
-            a[i].resize(cols);
-
-            for (int j = 0; j < cols; ++j)
-            {
-                a[i][j] = 0.0;
-            }
-        }
-    }
-
     ///Add each corresponding element.
     ///usage:  c = a + b;
-    inline Matrix operator+(const Matrix& a, const Matrix& b)
-    {
-        if (a.getRows() != b.getRows() || a.getCols() != b.getCols())
-        {
-            throw std::runtime_error("Error: dimensions must agree");
-        }
-        Matrix result(a.getRows(), a.getCols());
-        for (int i = 0; i < a.getRows(); ++i)
-        {
-            for (int j = 0; j < a.getCols(); ++j)
-            {
-                result(i, j) = a(i, j) + b(i, j);
-            }
-        }
-        return result;
-    }
+    Matrix operator+(const Matrix& a, const Matrix& b);
 
     ///Matrix multiply.  See description.
     ///usage:  c = a * b;
-    inline Matrix operator*(const Matrix& a, const Matrix& b)
-    {
-        if (a.getCols() != b.getRows())
-        {
-            throw std::runtime_error("Error: dimensions must agree");
-        }
-
-        Matrix result(a.getRows(), b.getCols());
-
-        for (int i = 0; i < a.getRows(); ++i)
-        {
-            for (int j = 0; j < b.getCols(); ++j)
-            {
-                result(i, j) = 0;
-                for (int k = 0; k < a.getCols(); ++k)
-                {
-                    result(i, j) += a(i, k) * b(k, j);
-                }
-            }
-        }
-
-        return result;
-    }
+     Matrix operator*(const Matrix& a, const Matrix& b);
 
     ///Matrix comparison.  See description.
     ///usage:  a == b
-    inline  bool operator==(const Matrix& a, const Matrix& b)
-    {
-        if (a.getRows() != b.getRows() || a.getCols() != b.getCols())
-        {
-            return false;
-        }
-        for (int i = 0; i < a.getRows(); ++i)
-        {
-            for (int j = 0; j < a.getCols(); ++j)
-            {
-                if (a(i, j) != b(i, j))
-                {
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
+    bool operator==(const Matrix& a, const Matrix& b);
 
     ///Matrix comparison.  See description.
     ///usage:  a != b
-    inline  bool operator!=(const Matrix& a, const Matrix& b)
-    {
-        return !(a == b);
-    }
+    bool operator!=(const Matrix& a, const Matrix& b);
 
     ///Output matrix.
     ///Separate columns by ' ' and rows by '\n'
-    inline ostream& operator<<(ostream& os, const Matrix& a)
-    {
-        for (int i = 0; i < a.getRows(); ++i)
-        {
-            for (int j = 0; j < a.getCols(); ++j)
-            {
-                os << setw(10) << a(i, j);
-
-                if (j < a.getCols() - 1)
-                {
-                    os << " ";
-                }
-            }
-            os << "\n";
-        }
-        return os;
-    };
+     ostream& operator<<(ostream& os, const Matrix& a);
 
     /*******************************************************************************/
 
